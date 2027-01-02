@@ -11,14 +11,21 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public class AnodosCapes implements ClientModInitializer {
-    private static final Path OFF = FabricLoader.getInstance().getConfigDir().resolve("anodos-off");
-    public static boolean enabled = !Files.exists(OFF);
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("anodos-cape.txt");
+    public static String cape = load();
 
-    public static void setEnabled(boolean on) {
-        enabled = on;
+    private static String load() {
         try {
-            if (on) Files.deleteIfExists(OFF);
-            else if (!Files.exists(OFF)) Files.createFile(OFF);
+            return Files.readString(FILE).trim();
+        } catch (java.io.IOException e) {
+            return "ninjalykos";
+        }
+    }
+
+    public static void setCape(String id) {
+        cape = id;
+        try {
+            Files.writeString(FILE, id);
         } catch (java.io.IOException e) {
             e.printStackTrace();
         }
